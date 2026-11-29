@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Animation Studies · Elias D’Incau</title>
+<meta name="description" content="Elias D’Incau’s experiments in markets, portfolio risk, and personal finance.">
+<script>try { const theme = localStorage.getItem('theme'); if (['light', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}</script>
+<link rel="stylesheet" href="notebook-assets/notebook.css">
+<link rel="stylesheet" href="notebook-assets/finance.css">
+<link rel="stylesheet" href="notebook-assets/finance-motion.css">
+<script defer src="notebook-assets/loan-engine.js"></script>
+<script defer src="notebook-assets/notebook.js"></script>
+<script defer src="notebook-assets/finance-motion.js"></script>
+</head>
+<body class="finance-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead wrap">
+  <a class="signature" href="finance-motion.html">
+    <span>Elias D’Incau</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="#projects">Projects</a>
+    <a href="finance-markets.html">Index map</a>
+    <a href="#work-title">In progress</a>
+    <a href="https://github.com/eeldii">GitHub</a>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">Dark mode</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="opening" aria-labelledby="intro-title">
+    <div class="opening-copy">
+      <h1 id="intro-title">Elias D’Incau <em>Finance projects</em></h1>
+      <p class="lede">I build models to explore financial decisions, from how portfolios respond to economic shocks to whether it makes sense to invest the proceeds of a student loan.</p>
+      <div class="finance-actions">
+        <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="profile-link" href="index.html">Back to finance homepage</a>
+      </div>
+    </div>
+    <section class="stress-map motion-study" aria-labelledby="motion-title">
+      <h2 id="motion-title">Portfolio animations</h2>
+      <div class="motion-controls" hidden>
+        <fieldset class="stress-scenarios">
+          <legend>Animation</legend>
+          <div class="stress-scenario-options">
+            <label><input type="radio" name="motion-view" value="bridge" checked><span>Contribution bridge</span></label>
+            <label><input type="radio" name="motion-view" value="allocation"><span>Allocation map</span></label>
+            <label><input type="radio" name="motion-view" value="plane"><span>Stress plane</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="stress-scenarios">
+          <legend>Scenario</legend>
+          <div class="stress-scenario-options">
+            <label><input type="radio" name="motion-scenario" value="slowdown" checked><span>Growth slowdown</span></label>
+            <label><input type="radio" name="motion-scenario" value="rates"><span>Rate shock</span></label>
+            <label><input type="radio" name="motion-scenario" value="recovery"><span>Recovery</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="stress-stage motion-stage">
+        <p class="motion-caption" id="motion-caption">See how the stock and bond contributions add up to the portfolio result.</p>
+        <canvas class="motion-canvas" role="img" aria-label="60% stocks and 40% bonds. Stocks contribute minus 4.8 percentage points and bonds contribute plus 1.0 percentage point."></canvas>
+        <noscript><p class="motion-fallback">The growth slowdown example combines a stock move of −8.0% and a bond move of +2.5%.</p></noscript>
+      </div>
+      <dl class="motion-results">
+        <div><dt>Stocks <span>60%</span></dt><dd data-motion-value="stocks" data-tone="loss">−8.0%</dd></div>
+        <div><dt>Bonds <span>40%</span></dt><dd data-motion-value="bonds" data-tone="gain">+2.5%</dd></div>
+        <div><dt>Portfolio</dt><dd data-motion-value="total" data-tone="loss">−3.8%</dd></div>
+      </dl>
+      <p class="stress-live motion-live" role="status" aria-atomic="true"></p>
+      <p class="stress-note">Illustrative price moves for the same 60/40 portfolio in all three views.</p>
+    </section>
+  </section>
+
+  <section class="research-focus" aria-labelledby="focus-title">
+    <h2 id="focus-title">What I build</h2>
+    <dl>
+      <div><dt>Macro scenarios</dt><dd>Model how inflation, growth, and interest rate shocks affect stocks and bonds.</dd></div>
+      <div><dt>Portfolio allocation</dt><dd>Test whether market volatility can inform allocation decisions.</dd></div>
+      <div><dt>Personal finance</dt><dd>Compare the long-term effects of different choices on the same budget.</dd></div>
+    </dl>
+  </section>
+
+  <section id="projects" class="projects" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <h2 id="projects-title">Projects</h2>
+      <div class="filters" role="group" aria-label="Filter main project list" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="online" aria-pressed="false">Try online</button>
+        <button type="button" data-filter="code" aria-pressed="false">Code only</button>
+      </div>
+    </div>
+    <ul class="project-list" id="main-projects" role="list">
+      <li class="pinned-project" data-kind="code">
+        <img class="project-image" src="notebook-assets/scenario-timeline.png" alt="The simulator’s quarterly timeline and chart of stock and bond responses" width="1712" height="1076" loading="lazy" decoding="async">
+        <div class="project-copy">
+          <div class="project-heading">
+            <h3>Macro Scenario Simulator</h3>
+            <span class="pin-label">Featured project</span>
+          </div>
+          <p>I built a Python desktop simulator to explore how changes in inflation, growth, and interest rates could affect stocks and bonds. It lets users edit asset sensitivities and compare scenarios quarter by quarter.</p>
+          <div class="links"><a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator/blob/main/Documentation.md">Read documentation ↗</a><a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator">View source ↗</a></div>
+        </div>
+      </li>
+      <li data-kind="online">
+        <img class="project-image" src="notebook-assets/vix-60-40.png" alt="" width="1382" height="897" loading="lazy" decoding="async">
+        <div class="project-copy">
+          <h3>VIX-adjusted portfolio model</h3>
+          <p>Tests whether using the VIX to shift between 60/40, 70/30, and 80/20 allocations improves risk-adjusted returns.</p>
+          <div class="links"><a href="https://eeldii.github.io/Public-VIX-60-40/" aria-label="Open the VIX portfolio model">Open model ↗</a><a href="https://github.com/eeldii/Public-VIX-60-40" aria-label="View source for the VIX portfolio model">Source ↗</a></div>
+        </div>
+      </li>
+      <li data-kind="online">
+        <img class="project-image" src="notebook-assets/opintolaina.png" alt="" width="1335" height="777" loading="lazy" decoding="async">
+        <div class="project-copy">
+          <h3>Student loan vs. investing</h3>
+          <p>Models interest, investment growth, and remaining debt month by month, so both repayment strategies can be compared on the same cash budget.</p>
+          <div class="links"><a href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/" aria-label="Open the student loan calculator">Open calculator ↗</a><a href="https://github.com/eeldii/Opintolaina-vs-sijoittaminen" aria-label="View source for the student loan calculator">Source ↗</a></div>
+        </div>
+      </li>
+    </ul>
+    <details class="project-archive">
+      <summary>Earlier projects <span>(3)</span></summary>
+      <ul class="project-list" role="list">
+        <li data-kind="online">
+          <img class="project-image" src="notebook-assets/osinkoverotus.png" alt="" width="1447" height="890" loading="lazy" decoding="async">
+          <div class="project-copy">
+            <h3>Unlisted dividends tax calculator</h3>
+            <p>Compare Finnish unlisted dividend taxes across seven scenarios, with graphs and exportable results.</p>
+            <div class="links"><a href="https://eeldii.github.io/Unlisted-dividends-tax-calculator/" aria-label="Open the unlisted dividends tax calculator">Open calculator ↗</a><a href="https://github.com/eeldii/Unlisted-dividends-tax-calculator" aria-label="View source for the unlisted dividends tax calculator">Source ↗</a></div>
+          </div>
+        </li>
+        <li data-kind="code">
+          <img class="project-image" src="notebook-assets/researchterminal.png" alt="" width="1912" height="903" loading="lazy" decoding="async">
+          <div class="project-copy">
+            <h3>Finance research terminal</h3>
+            <p>A Python desktop terminal for researching individual stocks, news sentiment, and macroeconomic data.</p>
+            <div class="links"><a href="https://github.com/eeldii/Finance-research-terminal" aria-label="View source for the finance research terminal">View source ↗</a></div>
+          </div>
+        </li>
+        <li data-kind="online">
+          <img class="project-image" src="notebook-assets/rsi-leverage-trade.png" alt="" width="1194" height="616" loading="lazy" decoding="async">
+          <div class="project-copy">
+            <h3>RSI leverage-trade model</h3>
+            <p>Tests whether buying when RSI is low can beat buying and holding SPY, with a leveraged variant.</p>
+            <div class="links"><a href="https://eeldii.github.io/Public-RSI-leverage-trade-model/" aria-label="Open the RSI leverage-trade model">Open model ↗</a><a href="https://github.com/eeldii/Public-RSI-leverage-trade-model" aria-label="View source for the RSI leverage-trade model">Source ↗</a></div>
+          </div>
+        </li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="finance-loan" aria-labelledby="loan-section-title">
+    <div>
+      <h2 id="loan-section-title">Student loan vs. investing</h2>
+      <p class="lede">Change the expected return to compare investing the loan proceeds with paying the loan off early.</p>
+    </div>
+    <section class="calculator" aria-labelledby="chart-title">
+      <p class="instrument-meta"><span>Student loan comparison</span><span>EUR</span></p>
+      <h2 id="chart-title">Pay it off or invest?</h2>
+      <div class="loan-comparison" hidden>
+        <dl class="loan-legend" aria-label="Projected net worth at the end of 2026">
+          <div class="invest"><dt>Invest the loan</dt><dd id="invest-total"></dd></div>
+          <div class="repay"><dt>Repay immediately</dt><dd id="repay-total"></dd></div>
+        </dl>
+        <canvas id="loan-chart" role="img"></canvas>
+        <div class="return-controls">
+          <label class="return-label" for="annual-return">Annual investment return <output id="return-value" for="annual-return">8.0%</output></label>
+          <button class="break-even" id="break-even" type="button" aria-controls="annual-return loan-outcome">Try break-even</button>
+        </div>
+        <input id="annual-return" type="range" min="0" max="12" step="0.01" value="8">
+        <p id="loan-outcome" role="status" aria-atomic="true"></p>
+        <p class="loan-note">Assumes a constant return. Net worth subtracts any remaining debt. Taxes and fees are excluded.</p>
+      </div>
+      <a class="instrument-link" href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/">Open full calculator <span aria-hidden="true">↗</span></a>
+    </section>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <h2 id="work-title">In progress</h2>
+    <div class="work-grid">
+      <article><h3>Private Banking Client Relationship Platform</h3><p>Personalized contact suggestions to help private bankers build stronger client relationships.</p></article>
+      <article><h3>Portfolio Risk Management Terminal</h3><p>Explore portfolio volatility, correlations, drawdowns and concentration, and test how market conditions affect performance.</p></article>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Elias D’Incau</span><a href="#main">Back to top ↑</a><a href="https://github.com/eeldii">GitHub ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+.motion-study {
+  --motion-gain-fill: #cde4d4;
+  --motion-loss-fill: #f0d7cc;
+  --motion-surface: #edf2ea;
+}
+
+:root[data-theme="dark"] .motion-study {
+  --motion-gain-fill: #284437;
+  --motion-loss-fill: #4c322b;
+  --motion-surface: #243129;
+}
+
+.motion-controls {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.motion-controls .stress-scenarios { margin-bottom: 0; }
+.motion-controls .stress-scenario-options input + span { min-height: 38px; }
+.motion-stage {
+  display: grid;
+  height: auto;
+  padding: 12px;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.motion-caption {
+  width: fit-content;
+  max-width: calc(100% - 6px);
+  margin-left: 6px;
+  min-height: 2.7em;
+  padding: 2px 4px;
+  background: var(--chart-paper);
+  color: var(--secondary);
+  font-size: .76rem;
+  line-height: 1.35;
+}
+.motion-canvas { display: block; width: 100%; height: clamp(200px, 19vw, 265px); }
+.motion-fallback { padding: 10px 4px; }
+.motion-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+  margin: 12px 0 0;
+}
+.motion-results > div { min-width: 0; padding: 8px clamp(5px, 1.1vw, 14px); }
+.motion-results > div + div { border-inline-start: 1px solid var(--rule); }
+.motion-results > div:last-child { background: var(--chart-paper); }
+.motion-results dt { font-size: .75rem; font-weight: 650; }
+.motion-results dt span { color: var(--secondary); font: .66rem var(--measurement); }
+.motion-results dd {
+  margin: 1px 0 0;
+  color: var(--ink);
+  font: 650 clamp(.94rem, 2.2vw, 1.42rem)/1.15 var(--measurement);
+  font-variant-numeric: tabular-nums;
+}
+.motion-results dd[data-tone="gain"] { color: var(--stress-gain); }
+.motion-results dd[data-tone="loss"] { color: var(--stress-loss); }
+@media (max-width: 700px) {
+  .motion-canvas { height: clamp(196px, 56vw, 288px); }
+}
+@media (max-width: 480px) {
+  .motion-controls .stress-scenario-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .motion-controls .stress-scenario-options span {
+    height: 100%;
+    padding-inline: 4px;
+    text-align: center;
+  }
+}
+@media (pointer: coarse) {
+  .motion-controls .stress-scenario-options input + span { min-height: 44px; }
+}
