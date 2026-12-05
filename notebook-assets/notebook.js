@@ -16,7 +16,6 @@ themeButton.addEventListener('click', () => {
 });
 
 const filters = document.querySelector('.filters');
-const filterButtons = filters.querySelectorAll('button');
 const projects = document.querySelectorAll('#main-projects > li');
 const indicatorList = document.querySelector('.finance-page #main-projects');
 let updateProjectLine;
@@ -52,17 +51,20 @@ if (indicatorList) {
   indicatorList.addEventListener('focusout', event => updateFocus(event.relatedTarget));
   new ResizeObserver(updateProjectLine).observe(indicatorList);
 }
-filters.hidden = false;
-filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    projects.forEach(project => {
-      project.hidden = button.dataset.filter !== 'all' && project.dataset.kind !== button.dataset.filter;
+if (filters) {
+  const filterButtons = filters.querySelectorAll('button');
+  filters.hidden = false;
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      projects.forEach(project => {
+        project.hidden = button.dataset.filter !== 'all' && project.dataset.kind !== button.dataset.filter;
+      });
+      updateProjectLine?.();
     });
-    updateProjectLine?.();
   });
-});
+}
 
 const loanTerms = {
   // Day zero precedes the January 2000 payment. Month 324 ends in December 2026.

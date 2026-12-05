@@ -7,10 +7,10 @@
 <meta name="description" content="Elias D’Incau’s experiments in markets, portfolio risk, and personal finance.">
 <script>try { const theme = localStorage.getItem('theme'); if (['light', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}</script>
 <link rel="stylesheet" href="notebook-assets/notebook.css">
-<link rel="stylesheet" href="notebook-assets/finance.css">
+<link rel="stylesheet" href="notebook-assets/finance.css?v=project-highlights">
 <link rel="stylesheet" href="notebook-assets/markets.css">
 <script defer src="notebook-assets/loan-engine.js"></script>
-<script defer src="notebook-assets/notebook.js"></script>
+<script defer src="notebook-assets/notebook.js?v=project-highlights"></script>
 <script defer src="notebook-assets/market-geography.js"></script>
 <script defer src="notebook-assets/markets.js"></script>
 </head>
@@ -35,8 +35,7 @@
     <div>
       <p class="lede">I build projects around finance, from portfolio backtests and market simulators to personal finance calculators. Some projects are just for fun.</p>
       <div class="finance-actions">
-        <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-        <a class="profile-link" href="https://github.com/eeldii">View GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button explore-projects" href="#projects"><span>Explore projects</span><span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -77,35 +76,47 @@
   <section id="projects" class="projects" aria-labelledby="projects-title">
     <div class="section-heading">
       <h2 id="projects-title">Projects</h2>
-      <div class="filters" role="group" aria-label="Filter main project list" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="online" aria-pressed="false">Try online</button>
-        <button type="button" data-filter="code" aria-pressed="false">Code only</button>
-      </div>
+      <p class="project-intro">Three highlighted projects. Open <strong>Earlier projects</strong> below to see the rest.</p>
     </div>
     <ul class="project-list" id="main-projects" role="list">
       <li data-kind="online">
         <img class="project-image" src="images/cramertradecover.png" alt="" loading="lazy" decoding="async">
         <div class="project-copy">
-          <h3>Do Jim Cramer’s stock picks beat SPY</h3>
-          <p>An interactive backtest comparing ten years of following and taking the opposite side of Jim Cramer’s stock picks, with buy-and-hold SPY as the benchmark.</p>
-          <div class="links"><a href="https://eeldii.github.io/Jim-Cramer-or-SPY-/" aria-label="Open interactive model for the Jim Cramer backtest">Open interactive model ↗</a><a href="https://github.com/eeldii/Jim-Cramer-or-SPY-/blob/main/Documentation%20-%20The%20Jim%20Cramer%20Trade.md" aria-label="Read documentation for the Jim Cramer backtest">Read documentation ↗</a><a href="https://github.com/eeldii/Jim-Cramer-or-SPY-" aria-label="Code on GitHub for the Jim Cramer backtest">Code on GitHub ↗</a></div>
+          <div>
+            <h3>Do Jim Cramer’s stock picks beat SPY</h3>
+            <p>An interactive backtest comparing ten years of following and taking the opposite side of Jim Cramer’s stock picks, with buy-and-hold SPY as the benchmark.</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/eeldii/Jim-Cramer-or-SPY-/blob/main/Documentation%20-%20The%20Jim%20Cramer%20Trade.md" aria-label="Read documentation for the Jim Cramer backtest">Read documentation ↗</a>
+            <a href="https://eeldii.github.io/Jim-Cramer-or-SPY-/" aria-label="Open interactive model for the Jim Cramer backtest">Open interactive model ↗</a>
+            <a href="https://github.com/eeldii/Jim-Cramer-or-SPY-" aria-label="Code on GitHub for the Jim Cramer backtest">Code on GitHub ↗</a>
+          </div>
         </div>
       </li>
       <li class="pinned-project" data-kind="code">
         <img class="project-image" src="notebook-assets/scenario-timeline.png" alt="The simulator’s quarterly timeline and chart of stock and bond responses" width="1712" height="1076" loading="lazy" decoding="async">
         <div class="project-copy">
-          <h3>Macro Scenario Simulator</h3>
-          <p>I built a Python desktop simulator to explore how changes in inflation, growth, and interest rates could affect stocks and bonds. It lets users edit asset sensitivities and compare scenarios quarter by quarter.</p>
-          <div class="links"><a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator/blob/main/Documentation.md">Read documentation ↗</a><a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator">Code on GitHub ↗</a></div>
+          <div>
+            <h3>Macro Scenario Simulator</h3>
+            <p>I built a Python desktop simulator to explore how changes in inflation, growth, and interest rates could affect stocks and bonds. It lets users edit asset sensitivities and compare scenarios quarter by quarter.</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator/blob/main/Documentation.md">Read documentation ↗</a>
+            <a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator">Code on GitHub ↗</a>
+          </div>
         </div>
       </li>
       <li data-kind="online">
         <img class="project-image" src="notebook-assets/vix-60-40.png" alt="" width="1382" height="897" loading="lazy" decoding="async">
         <div class="project-copy">
-          <h3>VIX-adjusted portfolio model</h3>
-          <p>Tests whether using the VIX to shift between 60/40, 70/30, and 80/20 allocations improves risk-adjusted returns.</p>
-          <div class="links"><a href="https://eeldii.github.io/Public-VIX-60-40/" aria-label="Open interactive model for the VIX portfolio model">Open interactive model ↗</a><a href="https://github.com/eeldii/Public-VIX-60-40" aria-label="Code on GitHub for the VIX portfolio model">Code on GitHub ↗</a></div>
+          <div>
+            <h3>VIX-adjusted portfolio model</h3>
+            <p>Tests whether using the VIX to shift between 60/40, 70/30, and 80/20 allocations improves risk-adjusted returns.</p>
+          </div>
+          <div class="links">
+            <a href="https://eeldii.github.io/Public-VIX-60-40/" aria-label="Open interactive model for the VIX portfolio model">Open interactive model ↗</a>
+            <a href="https://github.com/eeldii/Public-VIX-60-40" aria-label="Code on GitHub for the VIX portfolio model">Code on GitHub ↗</a>
+          </div>
         </div>
       </li>
     </ul>
@@ -115,33 +126,52 @@
         <li data-kind="online">
           <img class="project-image" src="notebook-assets/opintolaina.png" alt="" width="1335" height="777" loading="lazy" decoding="async">
           <div class="project-copy">
-            <h3>Student loan vs. investing</h3>
-            <p>Models interest, investment growth, and remaining debt month by month, so both repayment strategies can be compared on the same cash budget.</p>
-            <div class="links"><a href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/" aria-label="Open interactive model for the student loan calculator">Open interactive model ↗</a><a href="https://github.com/eeldii/Opintolaina-vs-sijoittaminen" aria-label="Code on GitHub for the student loan calculator">Code on GitHub ↗</a></div>
+            <div>
+              <h3>Student loan vs. investing</h3>
+              <p>Models interest, investment growth, and remaining debt month by month, so both repayment strategies can be compared on the same cash budget.</p>
+            </div>
+            <div class="links">
+              <a href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/" aria-label="Open interactive model for the student loan calculator">Open interactive model ↗</a>
+              <a href="https://github.com/eeldii/Opintolaina-vs-sijoittaminen" aria-label="Code on GitHub for the student loan calculator">Code on GitHub ↗</a>
+            </div>
           </div>
         </li>
         <li data-kind="online">
           <img class="project-image" src="notebook-assets/osinkoverotus.png" alt="" width="1447" height="890" loading="lazy" decoding="async">
           <div class="project-copy">
-            <h3>Unlisted dividends tax calculator</h3>
-            <p>Compare Finnish unlisted dividend taxes across seven scenarios, with graphs and exportable results.</p>
-            <div class="links"><a href="https://eeldii.github.io/Unlisted-dividends-tax-calculator/" aria-label="Open interactive model for the unlisted dividends tax calculator">Open interactive model ↗</a><a href="https://github.com/eeldii/Unlisted-dividends-tax-calculator" aria-label="Code on GitHub for the unlisted dividends tax calculator">Code on GitHub ↗</a></div>
+            <div>
+              <h3>Unlisted dividends tax calculator</h3>
+              <p>Compare Finnish unlisted dividend taxes across seven scenarios, with graphs and exportable results.</p>
+            </div>
+            <div class="links">
+              <a href="https://eeldii.github.io/Unlisted-dividends-tax-calculator/" aria-label="Open interactive model for the unlisted dividends tax calculator">Open interactive model ↗</a>
+              <a href="https://github.com/eeldii/Unlisted-dividends-tax-calculator" aria-label="Code on GitHub for the unlisted dividends tax calculator">Code on GitHub ↗</a>
+            </div>
           </div>
         </li>
         <li data-kind="code">
           <img class="project-image" src="notebook-assets/researchterminal.png" alt="" width="1912" height="903" loading="lazy" decoding="async">
           <div class="project-copy">
-            <h3>Finance research terminal</h3>
-            <p>A Python desktop terminal for researching individual stocks, news sentiment, and macroeconomic data.</p>
-            <div class="links"><a href="https://github.com/eeldii/Finance-research-terminal" aria-label="Code on GitHub for the finance research terminal">Code on GitHub ↗</a></div>
+            <div>
+              <h3>Finance research terminal</h3>
+              <p>A Python desktop terminal for researching individual stocks, news sentiment, and macroeconomic data.</p>
+            </div>
+            <div class="links">
+              <a href="https://github.com/eeldii/Finance-research-terminal" aria-label="Code on GitHub for the finance research terminal">Code on GitHub ↗</a>
+            </div>
           </div>
         </li>
         <li data-kind="online">
           <img class="project-image" src="notebook-assets/rsi-leverage-trade.png" alt="" width="1194" height="616" loading="lazy" decoding="async">
           <div class="project-copy">
-            <h3>RSI leverage-trade model</h3>
-            <p>Tests whether buying when RSI is low can beat buying and holding SPY, with a leveraged variant.</p>
-            <div class="links"><a href="https://eeldii.github.io/Public-RSI-leverage-trade-model/" aria-label="Open interactive model for the RSI leverage-trade model">Open interactive model ↗</a><a href="https://github.com/eeldii/Public-RSI-leverage-trade-model" aria-label="Code on GitHub for the RSI leverage-trade model">Code on GitHub ↗</a></div>
+            <div>
+              <h3>RSI leverage-trade model</h3>
+              <p>Tests whether buying when RSI is low can beat buying and holding SPY, with a leveraged variant.</p>
+            </div>
+            <div class="links">
+              <a href="https://eeldii.github.io/Public-RSI-leverage-trade-model/" aria-label="Open interactive model for the RSI leverage-trade model">Open interactive model ↗</a>
+              <a href="https://github.com/eeldii/Public-RSI-leverage-trade-model" aria-label="Code on GitHub for the RSI leverage-trade model">Code on GitHub ↗</a>
+            </div>
           </div>
         </li>
       </ul>
@@ -178,7 +208,6 @@
   <section class="work" aria-labelledby="work-title">
     <h2 id="work-title">In progress</h2>
     <div class="work-grid">
-      <article><h3>Private Banking Client Relationship Platform</h3><p>Personalized contact suggestions to help private bankers build stronger client relationships.</p></article>
       <article><h3>Portfolio Risk Management Terminal</h3><p>Explore portfolio volatility, correlations, drawdowns and concentration, and test how market conditions affect performance.</p></article>
     </div>
   </section>
