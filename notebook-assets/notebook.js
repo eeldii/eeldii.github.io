@@ -23,9 +23,8 @@ if (indicatorList) {
   let hoveredCard;
   let focusedCard;
   const cardFor = target => target?.closest?.('#main-projects > li');
-  const featuredCard = indicatorList.querySelector('.pinned-project');
   updateProjectLine = () => {
-    const card = [hoveredCard, focusedCard, featuredCard, ...projects].find(item => item && !item.hidden);
+    const card = [hoveredCard, focusedCard, ...projects].find(item => item && !item.hidden);
     if (!card) return;
     indicatorList.style.setProperty('--project-line-x', card.offsetLeft + 'px');
     indicatorList.style.setProperty('--project-line-y', card.offsetTop + 'px');
