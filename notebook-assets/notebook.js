@@ -96,6 +96,7 @@ const percent = new Intl.NumberFormat('en-IE', {
 
 function drawLoanChart(series) {
   const {width, height} = chart.getBoundingClientRect();
+  if (!width || !height) return;
   const scale = window.devicePixelRatio || 1;
   chart.width = Math.round(width * scale);
   chart.height = Math.round(height * scale);
