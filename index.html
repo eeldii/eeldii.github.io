@@ -200,38 +200,39 @@
           </div>
         </li>
       </ul>
-      <section class="work" id="projects-in-progress" aria-labelledby="projects-in-progress-title">
+      <section class="finance-loan" id="student-loan-calculator" aria-labelledby="loan-section-title">
+        <div>
+          <h2 id="loan-section-title">Student loan vs. investing</h2>
+          <p class="lede">Change the expected return to compare investing the loan proceeds with paying the loan off early.</p>
+        </div>
+        <section class="calculator" aria-labelledby="chart-title">
+          <p class="instrument-meta"><span>Student loan comparison</span><span>EUR</span></p>
+          <h2 id="chart-title">Pay it off or invest?</h2>
+          <div class="loan-comparison" hidden>
+            <dl class="loan-legend" aria-label="Projected net worth at the end of 2026">
+              <div class="invest"><dt>Invest the loan</dt><dd id="invest-total"></dd></div>
+              <div class="repay"><dt>Repay immediately</dt><dd id="repay-total"></dd></div>
+            </dl>
+            <canvas id="loan-chart" role="img"></canvas>
+            <div class="return-controls">
+              <label class="return-label" for="annual-return">Annual investment return <output id="return-value" for="annual-return">8.0%</output></label>
+              <button class="break-even" id="break-even" type="button" aria-controls="annual-return loan-outcome">Try break-even</button>
+            </div>
+            <input id="annual-return" type="range" min="0" max="12" step="0.01" value="8">
+            <p id="loan-outcome" role="status" aria-atomic="true"></p>
+            <p class="loan-note">Assumes a constant return. Net worth subtracts any remaining debt. Taxes and fees are excluded.</p>
+          </div>
+          <a class="instrument-link" href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/">Open full calculator <span aria-hidden="true">↗</span></a>
+        </section>
+      </section>
+    </details>
+  </section>
+
+  <section class="work" id="projects-in-progress" aria-labelledby="projects-in-progress-title">
     <h2 id="projects-in-progress-title">Projects in progress</h2>
     <div class="work-grid">
       <p class="project-intro">I’m currently working on a the Markowitz portfolio optimizer web-program.</p>
     </div>
-  </section>
-
-  <section class="finance-loan" aria-labelledby="loan-section-title">
-    <div>
-      <h2 id="loan-section-title">Student loan vs. investing</h2>
-      <p class="loan-project-label">An interactive personal finance mini-project</p>
-      <p class="lede">Change the expected return to compare investing the loan proceeds with paying the loan off early.</p>
-    </div>
-    <section class="calculator" aria-labelledby="chart-title">
-      <p class="instrument-meta"><span>Student loan comparison</span><span>EUR</span></p>
-      <h2 id="chart-title">Pay it off or invest?</h2>
-      <div class="loan-comparison" hidden>
-        <dl class="loan-legend" aria-label="Projected net worth at the end of 2026">
-          <div class="invest"><dt>Invest the loan</dt><dd id="invest-total"></dd></div>
-          <div class="repay"><dt>Repay immediately</dt><dd id="repay-total"></dd></div>
-        </dl>
-        <canvas id="loan-chart" role="img"></canvas>
-        <div class="return-controls">
-          <label class="return-label" for="annual-return">Annual investment return <output id="return-value" for="annual-return">8.0%</output></label>
-          <button class="break-even" id="break-even" type="button" aria-controls="annual-return loan-outcome">Try break-even</button>
-        </div>
-        <input id="annual-return" type="range" min="0" max="12" step="0.01" value="8">
-        <p id="loan-outcome" role="status" aria-atomic="true"></p>
-        <p class="loan-note">Assumes a constant return. Net worth subtracts any remaining debt. Taxes and fees are excluded.</p>
-      </div>
-      <a class="instrument-link" href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/">Open full calculator <span aria-hidden="true">↗</span></a>
-    </section>
   </section>
 
   <section id="contact" class="finance-contact" aria-labelledby="contact-title">
