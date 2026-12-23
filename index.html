@@ -1,237 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="portfolio-assets/ed-favicon.png">
 <title>Finance Projects · Elias D’Incau</title>
 <meta name="description" content="Elias D’Incau’s experiments in markets, portfolio risk, and personal finance.">
-<script>try { const theme = localStorage.getItem('theme'); if (['light', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}</script>
-<link rel="stylesheet" href="notebook-assets/notebook.css">
-<link rel="stylesheet" href="notebook-assets/finance.css?v=project-highlights">
-<link rel="stylesheet" href="notebook-assets/markets.css">
-<script defer src="notebook-assets/loan-engine.js"></script>
-<script defer src="notebook-assets/notebook.js?v=side-projects"></script>
-<script defer src="notebook-assets/market-geography.js"></script>
-<script defer src="notebook-assets/markets.js"></script>
+<script>try { const theme = localStorage.getItem('visual-theme'); if (['light', 'dark'].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}</script>
+<link rel="stylesheet" href="portfolio-assets/notebook.css">
+<link rel="stylesheet" href="portfolio-assets/finance.css?v=portfolio-button">
+<link rel="stylesheet" href="portfolio-assets/markets.css">
+<script defer src="portfolio-assets/notebook.js?v=project-button"></script>
+<script defer src="portfolio-assets/market-geography.js"></script>
+<script defer src="portfolio-assets/globe.js?v=market-bar"></script>
+<script defer src="portfolio-assets/markets-comparison.js?v=inline-picker"></script>
+<link rel="stylesheet" href="portfolio-assets/visual.css?v=market-bar-alignment">
+<link rel="stylesheet" href="portfolio-assets/comparison.css?v=card-spacing">
+<script defer src="portfolio-assets/candles.js"></script>
 </head>
 <body class="finance-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead wrap">
   <a class="signature" href="index.html">
+    <img class="signature-mark" src="portfolio-assets/ed-bleed.png?v=letter-grain" width="58" height="50" alt="">
     <span>Elias D’Incau</span>
   </a>
   <nav aria-label="Main navigation">
-    <a href="#projects">Projects</a>
+    <a href="projects.html">Projects</a>
+    <a class="map-link" href="#index-map">Markets</a>
     <a href="#contact">Contact</a>
-    <a href="https://github.com/eeldii">GitHub</a>
-    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">Dark mode</button>
+    <a href="https://github.com/eeldii">GitHub <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></svg></button>
   </nav>
 </header>
 
 <main id="main" class="wrap">
   <section class="market-hero" aria-labelledby="intro-title">
-    <h1 id="intro-title">Elias D’Incau</h1>
-    <div>
-      <p class="lede">I build projects around finance, from portfolio backtests and market simulators to personal finance calculators. Some projects are just for fun.</p>
+    <div class="hero-heading">
+
+      <h1 id="intro-title">My personal<br>projects<span>.</span></h1>
+      <p class="lede">I’m <strong>Elias D’Incau</strong>. I learn by building projects in my free time, from portfolio analysis and market simulations to practical tools and experiments outside finance.</p>
       <div class="finance-actions">
-        <a class="button explore-projects" href="#projects"><span>Explore projects</span><span aria-hidden="true">↓</span></a>
+        <a class="button explore-projects" href="#projects"><span>View projects</span><span class="explore-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></span></a>
+        <a class="button button-outline" href="#contact">Contact me</a>
       </div>
+    </div>
+    <figure class="price-chart">
+      <figcaption>USD/JPY <span>5m · Simulated</span></figcaption>
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" aria-label="Pause chart" class="chart-toggle">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <path d="M2 1h3v10H2zm5 0h3v10H7z"/>
+        </svg>
+      </button>
+    </figure>
+  </section>
+
+  <section id="projects" class="projects" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <h2 id="projects-title">Featured projects</h2>
+    </div>
+    <ul class="project-list" id="main-projects" role="list">
+      <li data-kind="code">
+        <img class="project-image" src="portfolio-assets/housingforecast.png" alt="Chart of Finland’s quarterly new-dwelling sales with downside, base, and upside forecasts" width="2400" height="1350" loading="eager" decoding="async">
+        <div class="project-copy">
+          <div class="featured-project-summary">
+            <h3>Finland apartment forecast modelling</h3>
+            <p>I compared two Excel models against 27 quarters of Finnish apartment sales and used construction starts to estimate when new apartments would be completed.</p>
+          </div>
+          <div class="comparison-project-actions" role="list" aria-label="Project links">
+            <div role="listitem"><a class="button button-outline" href="https://github.com/eeldii/finnish-apartment-market-forecasting/blob/main/Finland%20apartment%20forecast%20-%20project%20paper.pdf" aria-label="Read documentation for Finland apartment forecast modelling (PDF)">Read the research <span aria-hidden="true">↗</span></a></div>
+            <div role="listitem"><a class="project-secondary" href="https://github.com/eeldii/finnish-apartment-market-forecasting">Code on GitHub</a></div>
+          </div>
+        </div>
+      </li>
+      <li data-kind="online">
+        <img class="project-image" src="portfolio-assets/cramertradecover.png" alt="" loading="eager" decoding="async">
+        <div class="project-copy">
+          <div class="featured-project-summary">
+            <h3>Do Jim Cramer’s stock picks beat SPY?</h3>
+            <p>An interactive backtest comparing ten years of following Jim Cramer’s stock picks, taking the opposite side, and buying and holding SPY.</p>
+          </div>
+          <div class="comparison-project-actions" role="list" aria-label="Project links">
+            <div role="listitem"><a class="button button-outline" href="https://eeldii.github.io/Jim-Cramer-or-SPY-/" aria-label="Open interactive model for the Jim Cramer backtest">Try the backtest <span aria-hidden="true">↗</span></a></div>
+            <div role="listitem"><a class="project-secondary" href="https://github.com/eeldii/Jim-Cramer-or-SPY-/blob/main/Documentation%20-%20The%20Jim%20Cramer%20Trade.md">Read documentation</a></div>
+            <div role="listitem"><a class="project-secondary" href="https://github.com/eeldii/Jim-Cramer-or-SPY-">Code on GitHub</a></div>
+          </div>
+        </div>
+      </li>
+      <li data-kind="code">
+        <img class="project-image" src="portfolio-assets/portfolioriskterminal.png?v=cf864822" alt="" loading="eager" decoding="async">
+        <div class="project-copy">
+          <div class="featured-project-summary">
+            <h3>Portfolio Risk Terminal</h3>
+            <p>A Python desktop app for analyzing portfolio performance, drawdowns, correlations and concentration, with market shock scenarios and historical price downloads.</p>
+          </div>
+          <div class="comparison-project-actions" role="list" aria-label="Project links">
+            <div role="listitem"><a class="button button-outline" href="https://github.com/eeldii/PUBLIC-portfolio-risk-management-terminal/blob/main/README.md" aria-label="Read documentation for Portfolio Risk Terminal">View the project <span aria-hidden="true">↗</span></a></div>
+            <div role="listitem"><a class="project-secondary" href="https://github.com/eeldii/PUBLIC-portfolio-risk-management-terminal">Code on GitHub</a></div>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <a class="button catalog-link" href="projects.html">
+      See all projects
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h16m-7-7 7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <section class="work" id="projects-in-progress" aria-labelledby="projects-in-progress-title">
+    <h2 id="projects-in-progress-title">Projects <span class="work-status">In progress</span></h2>
+    <div class="work-grid">
+      <article>
+        <h3>Markowitz portfolio optimizer</h3>
+        <p class="project-intro">I’m building a tool that uses Markowitz’s model to find the asset mix with the highest expected return for a given level of risk.</p>
+      </article>
+      <article>
+        <h3>Monopoly optimization simulator</h3>
+        <p class="project-intro">I’m simulating 100,000 games of Monopoly to find out which properties are the best investments.</p>
+      </article>
     </div>
   </section>
 
   <section class="homepage-index" id="index-map" aria-labelledby="index-map-title">
     <div class="market-heading">
       <div>
-        <h2 id="index-map-title">World index map</h2>
-        <p class="lede">Select a benchmark to highlight its country.</p>
+        <h2 id="index-map-title">World indices</h2>
+        <p class="market-category">Interactive micro-project</p>
+        <p class="lede">Drag the globe to rotate it, or select a market to jump to its country.</p>
       </div>
-      <label class="market-select" hidden>Market <select id="market-select"></select></label>
     </div>
     <div class="market-layout">
+      <div class="selected-market">
+        <div class="comparison-market-summary">
+          <label class="comparison-market-picker">
+            <span class="comparison-picker-label">Market</span>
+            <select id="market-select" hidden></select>
+          </label>
+          <div class="comparison-market-metric">
+            <div class="comparison-feed">
+              <strong id="selected-change-label">Proxy daily change</strong>
+              <span id="selected-market-source">OANDA · CFD proxy</span>
+            </div>
+            <div id="selected-market-ticker">Loading change…</div>
+          </div>
+        </div>
+        <div class="selected-market-actions">
+          <a id="market-quote-link" href="https://www.tradingview.com/symbols/SP-SPX/" target="_blank" rel="noopener noreferrer">Open chart ↗</a>
+          <button type="button" class="globe-toggle">Pause rotation</button>
+        </div>
+      </div>
       <figure class="market-figure">
         <div class="market-map">
-          <canvas class="market-canvas" aria-hidden="true"></canvas>
-          <div class="market-pins" role="group" aria-label="Stock indices on the map"></div>
+          <div class="globe-stage">
+            <canvas class="market-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="market-pins" role="group" aria-label="World stock indices"></div>
         </div>
-        <figcaption>Daily changes by <a href="https://www.tradingview.com/">TradingView</a>. Country boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</figcaption>
+        <figcaption>
+          <span>Simulated tanker routes. Daily changes by <a href="https://www.tradingview.com/">TradingView</a>. Country boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</span>
+        </figcaption>
       </figure>
-
-      <details class="market-detail">
-        <summary>Market details <span id="market-summary">S&amp;P 500</span></summary>
-        <div class="market-detail-content">
-          <p class="market-country" id="market-country">United States</p>
-          <h3 id="market-index">S&amp;P 500</h3>
-          <p class="market-symbol" id="market-symbol">OANDA · CFD proxy</p>
-          <div class="market-widget" id="market-widget"></div>
-          <p class="market-status" id="market-status" role="status" hidden></p>
-          <a class="market-quote-link" id="market-quote-link" href="https://www.tradingview.com/symbols/SP-SPX/" target="_blank" rel="noopener noreferrer">Open benchmark on TradingView <span aria-hidden="true">↗</span></a>
-          <p class="market-note">Quote timing varies by exchange and market hours. Where the benchmark feed is restricted, the card labels the proxy it displays.</p>
-          <noscript><p>Enable JavaScript to switch markets.</p></noscript>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section id="projects" class="projects" aria-labelledby="projects-title">
-    <div class="section-heading">
-      <h2 id="projects-title">Projects</h2>
-    </div>
-    <ul class="project-list" id="main-projects" role="list">
-      <li data-kind="code">
-        <img class="project-image" src="images/housingforecast.png" alt="Chart of Finland’s quarterly new-dwelling sales with downside, base, and upside forecasts" width="2400" height="1350" loading="lazy" decoding="async">
-        <div class="project-copy">
-          <div>
-            <h3>Finland apartment forecast modelling</h3>
-            <p>An Excel project comparing two models for forecasting quarterly new-dwelling sales in Finland. I tested both models against 27 quarters of reported sales and used past construction starts to estimate apartment completions.</p>
-          </div>
-          <div class="links">
-            <a href="https://github.com/eeldii/finnish-apartment-market-forecasting/blob/main/Finland%20apartment%20forecast%20-%20project%20paper.pdf" aria-label="Read documentation for Finland apartment forecast modelling (PDF)">Read documentation ↗</a>
-            <a href="https://github.com/eeldii/finnish-apartment-market-forecasting" aria-label="Code on GitHub for Finland apartment forecast modelling">Code on GitHub ↗</a>
-          </div>
-        </div>
-      </li>
-      <li data-kind="online">
-        <img class="project-image" src="images/cramertradecover.png" alt="" loading="lazy" decoding="async">
-        <div class="project-copy">
-          <div>
-            <h3>Do Jim Cramer’s stock picks beat SPY</h3>
-            <p>An interactive backtest comparing ten years of following and taking the opposite side of Jim Cramer’s stock picks, with buy-and-hold SPY as the benchmark.</p>
-          </div>
-          <div class="links">
-            <a href="https://github.com/eeldii/Jim-Cramer-or-SPY-/blob/main/Documentation%20-%20The%20Jim%20Cramer%20Trade.md" aria-label="Read documentation for the Jim Cramer backtest">Read documentation ↗</a>
-            <a href="https://eeldii.github.io/Jim-Cramer-or-SPY-/" aria-label="Open interactive model for the Jim Cramer backtest">Open interactive model ↗</a>
-            <a href="https://github.com/eeldii/Jim-Cramer-or-SPY-" aria-label="Code on GitHub for the Jim Cramer backtest">Code on GitHub ↗</a>
-          </div>
-        </div>
-      </li>
-      <li data-kind="code">
-        <img class="project-image" src="images/portfolioriskterminal.png?v=cf864822" alt="" loading="lazy" decoding="async">
-        <div class="project-copy">
-          <div>
-            <h3>Portfolio Risk Terminal</h3>
-            <p>A Python desktop app for exploring portfolio performance, drawdowns, correlations and concentration, with market shock scenarios and online historical price downloads.</p>
-          </div>
-          <div class="links">
-            <a href="https://github.com/eeldii/PUBLIC-portfolio-risk-management-terminal/blob/main/README.md" aria-label="Read documentation for Portfolio Risk Terminal">Read documentation ↗</a>
-            <a href="https://github.com/eeldii/PUBLIC-portfolio-risk-management-terminal" aria-label="Code on GitHub for Portfolio Risk Terminal">Code on GitHub ↗</a>
-          </div>
-        </div>
-      </li>
-      <li class="pinned-project" data-kind="code">
-        <img class="project-image" src="notebook-assets/scenario-timeline.png" alt="The simulator’s quarterly timeline and chart of stock and bond responses" width="1712" height="1076" loading="lazy" decoding="async">
-        <div class="project-copy">
-          <div>
-            <h3>Macro Scenario Simulator</h3>
-            <p>I built a Python desktop simulator to explore how changes in inflation, growth, and interest rates could affect stocks and bonds. It lets users edit asset sensitivities and compare scenarios quarter by quarter.</p>
-          </div>
-          <div class="links">
-            <a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator/blob/main/Documentation.md">Read documentation ↗</a>
-            <a href="https://github.com/eeldii/Public-Macro-Scenario-Simulator">Code on GitHub ↗</a>
-          </div>
-        </div>
-      </li>
-      <li data-kind="online">
-        <img class="project-image" src="images/osinkoverotus.png?v=292d4fe5" alt="" loading="lazy" decoding="async">
-        <div class="project-copy">
-          <div>
-            <h3>Unlisted dividends tax calculator</h3>
-            <p>Compare Finnish unlisted dividend taxes under current law and selected 2027 alternative budgets proposed by Finnish parties, with graphs and exportable results.</p>
-          </div>
-          <div class="links">
-            <a href="https://eeldii.github.io/Unlisted-dividends-tax-calculator/" aria-label="Open interactive model for the unlisted dividends tax calculator">Open interactive model ↗</a>
-            <a href="https://github.com/eeldii/Unlisted-dividends-tax-calculator" aria-label="Code on GitHub for the unlisted dividends tax calculator">Code on GitHub ↗</a>
-          </div>
-        </div>
-      </li>
-    </ul>
-    <details class="project-archive">
-      <summary>Side Projects</summary>
-      <ul class="project-list" role="list">
-        <li data-kind="online">
-          <img class="project-image" src="notebook-assets/vix-60-40.png" alt="" width="1382" height="897" loading="lazy" decoding="async">
-          <div class="project-copy">
-            <div>
-              <h3>VIX-adjusted portfolio model</h3>
-              <p>Tests whether using the VIX to shift between 60/40, 70/30, and 80/20 allocations improves risk-adjusted returns.</p>
-            </div>
-            <div class="links">
-              <a href="https://eeldii.github.io/Public-VIX-60-40/" aria-label="Open interactive model for the VIX portfolio model">Open interactive model ↗</a>
-              <a href="https://github.com/eeldii/Public-VIX-60-40" aria-label="Code on GitHub for the VIX portfolio model">Code on GitHub ↗</a>
-            </div>
-          </div>
-        </li>
-        <li data-kind="online">
-          <img class="project-image" src="images/opintolaina.png?v=fed68b18" alt="" loading="lazy" decoding="async">
-          <div class="project-copy">
-            <div>
-              <h3>Student loan vs. investing</h3>
-              <p>Models interest, investment growth, and remaining debt month by month, so both repayment strategies can be compared on the same cash budget.</p>
-            </div>
-            <div class="links">
-              <a href="#student-loan-calculator">Try the calculator on this page ↓</a>
-              <a href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/" aria-label="Open interactive model for the student loan calculator">Open interactive model ↗</a>
-              <a href="https://github.com/eeldii/Opintolaina-vs-sijoittaminen" aria-label="Code on GitHub for the student loan calculator">Code on GitHub ↗</a>
-            </div>
-          </div>
-        </li>
-        <li data-kind="code">
-          <img class="project-image" src="images/researchterminal.png?v=819c1545" alt="" loading="lazy" decoding="async">
-          <div class="project-copy">
-            <div>
-              <h3>Finance research terminal</h3>
-              <p>A Python desktop terminal for researching individual stocks, news sentiment, and macroeconomic data.</p>
-            </div>
-            <div class="links">
-              <a href="https://github.com/eeldii/Finance-research-terminal" aria-label="Code on GitHub for the finance research terminal">Code on GitHub ↗</a>
-            </div>
-          </div>
-        </li>
-        <li data-kind="online">
-          <img class="project-image" src="notebook-assets/rsi-leverage-trade.png" alt="" width="1194" height="616" loading="lazy" decoding="async">
-          <div class="project-copy">
-            <div>
-              <h3>RSI leverage-trade model</h3>
-              <p>Tests whether buying when RSI is low can beat buying and holding SPY, with a leveraged variant.</p>
-            </div>
-            <div class="links">
-              <a href="https://eeldii.github.io/Public-RSI-leverage-trade-model/" aria-label="Open interactive model for the RSI leverage-trade model">Open interactive model ↗</a>
-              <a href="https://github.com/eeldii/Public-RSI-leverage-trade-model" aria-label="Code on GitHub for the RSI leverage-trade model">Code on GitHub ↗</a>
-            </div>
-          </div>
-        </li>
-      </ul>
-      <section class="finance-loan" id="student-loan-calculator" aria-labelledby="loan-section-title">
-        <div>
-          <h2 id="loan-section-title">Student loan vs. investing</h2>
-          <p class="lede">Change the expected return to compare investing the loan proceeds with paying the loan off early.</p>
-        </div>
-        <section class="calculator" aria-labelledby="chart-title">
-          <p class="instrument-meta"><span>Student loan comparison</span><span>EUR</span></p>
-          <h2 id="chart-title">Pay it off or invest?</h2>
-          <div class="loan-comparison" hidden>
-            <dl class="loan-legend" aria-label="Projected net worth at the end of 2026">
-              <div class="invest"><dt>Invest the loan</dt><dd id="invest-total"></dd></div>
-              <div class="repay"><dt>Repay immediately</dt><dd id="repay-total"></dd></div>
-            </dl>
-            <canvas id="loan-chart" role="img"></canvas>
-            <div class="return-controls">
-              <label class="return-label" for="annual-return">Annual investment return <output id="return-value" for="annual-return">8.0%</output></label>
-              <button class="break-even" id="break-even" type="button" aria-controls="annual-return loan-outcome">Try break-even</button>
-            </div>
-            <input id="annual-return" type="range" min="0" max="12" step="0.01" value="8">
-            <p id="loan-outcome" role="status" aria-atomic="true"></p>
-            <p class="loan-note">Assumes a constant return. Net worth subtracts any remaining debt. Taxes and fees are excluded.</p>
-          </div>
-          <a class="instrument-link" href="https://eeldii.github.io/Opintolaina-vs-sijoittaminen/">Open full calculator <span aria-hidden="true">↗</span></a>
-        </section>
-      </section>
-    </details>
-  </section>
-
-  <section class="work" id="projects-in-progress" aria-labelledby="projects-in-progress-title">
-    <h2 id="projects-in-progress-title">Projects in progress</h2>
-    <div class="work-grid">
-      <p class="project-intro">I’m currently working on a the Markowitz portfolio optimizer web-program.</p>
     </div>
   </section>
 
@@ -249,6 +178,6 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><span>Elias D’Incau</span><a href="#main">Back to top ↑</a><a href="https://github.com/eeldii">GitHub ↗</a></footer>
+<footer class="wrap"><span>Elias D’Incau</span><a href="#main">Back to top ↑</a><a href="#contact">Contact</a></footer>
 </body>
 </html>
