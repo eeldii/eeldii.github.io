@@ -194,8 +194,9 @@ h1 span {color:var(--accent)}
 .finance-page #main:not(.catalog) #main-projects > li {border-bottom:0}
 .finance-page .catalog-link {
   margin-top:clamp(16px,2.4vw,30px);
-  min-width:min(100%,240px);
+  min-width:min(100%,300px);
 }
+
 .finance-page .catalog-link:hover {
   background:color-mix(in srgb,var(--accent) 84%,var(--ink));
   text-decoration:none;
@@ -220,6 +221,11 @@ h1 span {color:var(--accent)}
   font:530 15px var(--heading);
   padding:12px 20px;
   min-height:48px;
+}
+.finance-page .catalog-link {
+  min-height:60px;
+  padding:14px 24px;
+  font-size:17px;
 }
 .button.button-outline {
   border:1px solid var(--ink);
